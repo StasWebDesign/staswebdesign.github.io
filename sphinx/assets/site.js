@@ -105,15 +105,37 @@ safe('constructor',()=>{
 /* ---------- TATTOO CALCULATOR ---------- */
 safe('tattoo',()=>{
   const root=$('#tatCalc');if(!root)return;const T=SPH.tattoo;let i=2,pig='d',ses='1';
-  const sizes=$('.tc-sizes',root),fig=$('.tc-fig',root),rect=$('.tc-rect',root);
+  const sizes=$('.tc-sizes',root),fig=$('.tc-fig',root),rect=$('.tc-rect',root),ref=$('.tc-ref',root),grid=$('.tc-grid',root);
+  // привычные предметы в реальном размере (см): с ними тату сравнить проще, чем с цифрами в см²
+  const REF={XS:{k:'coin',w:2.2,h:2.2,n:'монета 10 ₽',t:'Размером с монету 10 ₽',s:'Точка, символ или пара букв.'},
+    S:{k:'box',w:3.6,h:5,n:'спичечный коробок',t:'Примерно как спичечный коробок',s:'Небольшая надпись или мини-тату на запястье, пальце, за ухом.'},
+    M:{k:'card',w:8.6,h:5.4,n:'банковская карта',t:'Примерно банковская карта',s:'Тату на запястье, плече или лодыжке.'},
+    L:{k:'pass',w:17.6,h:12.5,n:'паспорт в развороте',t:'Как раскрытый паспорт',s:'Предплечье, бедро, лопатка.'},
+    XL:{k:'paper',w:14.8,h:21,n:'лист A5',t:'Больше листа A5',s:'Половина спины, бедро или плечо целиком.'},
+    XXL:{k:'paper',w:21,h:29.7,n:'лист A4',t:'Как лист A4 и больше',s:'Полрукава, полспины, большой живот: курс считаем на консультации.'}};
+  rect.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 718 775" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="tcInk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset=".35" stop-color="#ff9f2e"/><stop offset=".65" stop-color="#2fbf8a"/><stop offset="1" stop-color="#3f7bff"/></linearGradient></defs><use href="${document.body.dataset.base||''}brand/sprite.svg#sx"/></svg>`);
   sizes.innerHTML=T.map((t,k)=>`<button class="tc-size${k===i?' on':''}" data-i="${k}"><b>${t.code}</b><span>${t.area}</span></button>`).join('');
   const bars=$('.tc-bars',root);const MX=Math.max(...T.map(t=>t.c3));
   if(bars)bars.innerHTML=T.map((t,k)=>`<button class="tc-bar" data-i="${k}" aria-label="${t.code}"><i></i><span>${t.code}</span></button>`).join('');
+  const pct=v=>v.toFixed(3)+'%';
+  function place(){
+    const t=T[i],r=REF[t.code]||REF.M;
+    const tw=t.w,th=t.h,gap=Math.max(1,Math.max(tw,r.w)*.2),span=tw+gap+r.w,tall=Math.max(th,r.h);
+    // окно схемы 5:4: оба предмета с запасом под подписи снизу
+    const VW=Math.max(span*1.25,tall*1.45/.8),VH=VW*.8;
+    const cell=VW<=10?1:VW<=26?2:5;
+    const x0=(VW-span)/2,yc=VH*.45;
+    Object.assign(rect.style,{left:pct(x0/VW*100),top:pct((yc-th/2)/VH*100),width:pct(tw/VW*100),height:pct(th/VH*100)});
+    Object.assign(ref.style,{left:pct((x0+tw+gap)/VW*100),top:pct((yc-r.h/2)/VH*100),width:pct(r.w/VW*100),height:pct(r.h/VH*100)});
+    ref.dataset.k=r.k;$('.tc-ref-lbl',ref).textContent=r.n;
+    grid.style.setProperty('--c',pct(cell/VW*100));
+    $('.tc-cell',root).textContent='клетка '+cell+' см';
+    $('.tc-dim',rect).textContent=t.code==='XXL'?'от 20×30 см':(t.w+'×'+t.h+' см');
+    $('.tc-cmp-t',root).textContent=r.t;$('.tc-cmp-s',root).textContent=r.s;
+  }
   function draw(){
     const t=T[i];$$('.tc-size',sizes).forEach((b,k)=>b.classList.toggle('on',k===i));
-    // scale: figure is a forearm-like area 20x34 cm
-    const W=24,H=32;rect.style.width=Math.min(100,t.w/W*100)+'%';rect.style.height=Math.min(100,t.h/H*100)+'%';
-    rect.dataset.label=t.code==='XXL'?'от 20×30 см':(t.w+'×'+t.h+' см');
+    place();
     const one=pig==='d'?t.d1:t.c1,three=pig==='d'?t.d3:t.c3;const per=Math.round(three/3);
     $('.tc-name',root).textContent=t.n+' · '+t.area;$('.tc-ex',root).textContent=t.ex[0].toUpperCase()+t.ex.slice(1);
     $('.tc-price',root).textContent=rub(ses==='1'?one:three);
@@ -223,6 +245,10 @@ safe('myths',()=>{
     one:['Тату удаляется за один сеанс','Лазер дробит пигмент, а выводит его сам организм. Поэтому нужен курс с паузой 8–12 недель. Небольшой тёмной работе иногда хватает пары сеансов, крупной цветной нужно больше.'],
     scar:['После удаления тату останется шрам','Nd:YAG бьёт по пигменту и почти не задевает кожу вокруг. Рубцы появляются, когда сдирают корочки или сокращают интервалы, поэтому памятку по уходу Виктория даёт каждому.'],
     color:['Цветные тату лазер не выводит','У аппарата две длины волны: 1064 нм для тёмных пигментов и 532 нм для тёплых оттенков. Некоторые цвета уходят дольше, это мастер честно скажет на консультации.'],
+    pores:['Поры сузятся навсегда','У пор нет мышц, чтобы «сжаться». Но когда из них уходят сало и грязь, они выглядят заметно меньше и аккуратнее.'],
+    acne1:['Акне пройдёт за один раз','Карбон поддерживает кожу. Для стойкого результата нужен курс из 4–8 процедур с интервалом 3–4 недели.'],
+    chem:['Это тот же химический пилинг','Химический растворяет верхний слой кислотой, и кожа шелушится. Карбон вытягивает загрязнения из пор лазером и не сжигает кожу, поэтому можно сразу вернуться к делам.'],
+    scars:['Карбон уберёт рубцы и шрамы','Он чистит поры и борется с воспалениями, а следы постакне делает менее заметными. Для рубцов нужна другая процедура, мастер подскажет какая.'],
     cover:['Старый татуаж можно только перекрыть','Перекрытие часто даёт тяжёлый и неровный цвет. Лазер осветляет старую работу, и новый мастер начинает почти с чистого листа.']
   };
   const keys=(g.dataset.myths||'rak,gorm,light,one,scar,color').split(',');
@@ -231,6 +257,30 @@ safe('myths',()=>{
   g.addEventListener('click',e=>{const c=e.target.closest('.myth');c&&c.classList.toggle('flip')});
   g.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.myth');c&&c.classList.toggle('flip')}});
   observeReveal();
+});
+
+/* ---------- ДОМАШНИЙ УХОД ПО ТИПУ КОЖИ (памятки студии для карбона и фотоомоложения) ---------- */
+safe('homecare',()=>{
+  const H=SPH.homecare;if(!H)return;
+  $$('.hc').forEach(root=>{
+    let t='t1';
+    root.innerHTML=`<div class="hc-types" role="tablist">${H.types.map(([k,n],i)=>`<button class="hc-type${i?'':' on'}" data-t="${k}" role="tab"><small>Тип ${['I','II','III'][i]}</small>${n}</button>`).join('')}</div>
+      <p class="hc-hint"></p>
+      <div class="hc-stages">${H.stages.map((st,i)=>`<div class="hc-st"><div class="hc-st-h"><span>${st.d}</span><b>${st.n}</b></div><ul class="hc-list"></ul></div>`).join('')}</div>
+      <div class="hc-extra">
+        <div class="hc-box sun"><h4>SPF весь месяц</h4><ul>${H.spf.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="hc-box"><h4>Нельзя после процедуры</h4><ul>${H.bans.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="hc-box"><h4>Не должно быть в составе</h4><ul>${H.avoid.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join('')}</ul></div>
+        <div class="hc-box warn"><h4>Сразу напишите мастеру, если</h4><ul>${H.call.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>`;
+    const draw=()=>{
+      $$('.hc-type',root).forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+      $('.hc-hint',root).textContent=H.types.find(x=>x[0]===t)[2];
+      $$('.hc-list',root).forEach((ul,i)=>{ul.innerHTML=H.stages[i].t[t].map(([a,b,no])=>`<li class="${no?'no':''}"><b>${a}</b><span>${b}</span></li>`).join('')});
+    };
+    root.addEventListener('click',e=>{const b=e.target.closest('.hc-type');if(b){t=b.dataset.t;draw()}});
+    draw();
+  });
 });
 
 /* ---------- REVIEWS ---------- */
