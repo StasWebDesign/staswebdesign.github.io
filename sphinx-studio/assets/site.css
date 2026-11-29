@@ -196,7 +196,9 @@ p{margin:0}
 .sum .btn{width:100%;margin-top:20px}
 
 /* iplaser */
-.tech{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:start}
+/* схема импульсов едет вместе с прокруткой, пока справа идёт текст */
+.tech>.pulse-viz{position:sticky;top:max(110px,calc(50vh - min(250px,21vw)))}
 .pulse-viz{position:relative;aspect-ratio:1/1;max-width:500px;border-radius:50%;margin:0 auto;width:100%}
 .pulse-viz svg{width:100%;height:100%;overflow:visible}
 .fol{fill:#120b16;stroke:rgba(255,79,200,.5);stroke-width:1.5}
@@ -569,6 +571,7 @@ p{margin:0}
   .hero-tag{display:none;top:96px;bottom:auto;right:auto;left:var(--pad);padding:8px 14px 8px 8px;font-size:13px}
   .hero-tag .dot{width:30px;height:30px}.hero-tag .dot svg{width:19px;height:19px}
   .mani,.svc,.cons,.tech,.master,.ct,.rvx{grid-template-columns:1fr}
+  .tech>.pulse-viz{position:relative;top:auto}
   .rvx-ctrl{margin-top:30px}
   .deck{height:420px;max-width:560px}
   .mani-media{justify-self:start;max-width:520px}
