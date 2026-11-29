@@ -67,7 +67,8 @@ p{margin:0}
 .hdr-in{display:flex;align-items:center;gap:28px;height:78px}
 .logo{display:flex;align-items:center;flex:none}
 .logo svg{height:36px;width:auto;overflow:visible}
-.logo svg use,.final-logo svg use{filter:drop-shadow(0 0 3px rgba(255,79,200,.9)) drop-shadow(0 0 10px rgba(255,63,191,.6))}
+.final-logo svg use{filter:drop-shadow(0 0 3px rgba(255,79,200,.9)) drop-shadow(0 0 10px rgba(255,63,191,.6))}
+.logo svg use{filter:none}
 .nav{display:flex;gap:6px;margin-left:auto}
 .nav a{padding:9px 13px;border-radius:999px;font-size:14.5px;color:#d9cbe0;transition:color .3s,background .3s}
 .nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
