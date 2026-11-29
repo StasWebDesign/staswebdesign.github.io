@@ -1094,3 +1094,8 @@ p{margin:0}
 .st3 .btn{margin-top:8px}
 .light .st3 .btn-ghost{border-color:var(--line2);color:var(--ink)}
 @media (max-width:900px){.steps3{grid-template-columns:1fr}}
+
+.trio.rows{grid-template-columns:1fr;gap:10px}
+.trio.rows div{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:baseline}
+.trio.rows b{font-size:22px}.trio.rows span{margin-top:0;font-size:15px}
+@media (max-width:640px){.trio.rows div{grid-template-columns:1fr;gap:6px}}
