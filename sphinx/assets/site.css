@@ -1099,3 +1099,20 @@ p{margin:0}
 .trio.rows div{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:baseline}
 .trio.rows b{font-size:22px}.trio.rows span{margin-top:0;font-size:15px}
 @media (max-width:640px){.trio.rows div{grid-template-columns:1fr;gap:6px}}
+/* Аппарат Vortex Pro, купероз, акне */
+.vx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.vx-ph{position:relative;margin:0;border-radius:26px;background:#fff;border:1px solid var(--line2);padding:clamp(22px,3vw,40px);display:grid;place-items:center;min-height:420px}
+.vx-ph img{max-height:540px;width:auto;max-width:100%;object-fit:contain}
+.vx-ph figcaption{position:absolute;left:18px;bottom:16px;font-size:13px;color:var(--muted)}
+.vx-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.vx-facts div{padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line2)}
+.vx-facts b{display:block;font-family:Prata,serif;font-weight:400;font-size:21px;color:var(--neon2);line-height:1.15}
+.vx-facts span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.vx .trio.rows{margin-top:26px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.duo>div{padding:24px;border-radius:18px;background:#fff;border:1px solid var(--line2)}
+.duo b{display:block;font-family:Prata,serif;font-weight:400;font-size:26px;line-height:1.1}
+.duo b em{font-style:normal;color:var(--neon2)}
+.duo span{display:block;margin-top:10px;font-size:15px;color:var(--muted);line-height:1.5}
+.sec-sub{margin-top:clamp(44px,5vw,64px)}
+@media (max-width:900px){.vx{grid-template-columns:1fr}.vx-ph{min-height:0}.vx-ph img{max-height:420px}.vx-facts{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
